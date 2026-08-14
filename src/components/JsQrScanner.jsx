@@ -163,10 +163,36 @@ export default function JsQrScanner({ scanResult, setScanResult, startScanning, 
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "row", width: "100%", maxWidth: "400px", padding: 0 }}>
-                    <button onClick={handleStartScan} style={{ width: "50%", padding: "12px 20px", marginRight: "0.5rem", borderRadius: "8px", border: "1px solid #ccc", cursor: "pointer", background: "#fff", fontWeight: "bold" }}>
+                    <button 
+                        onClick={handleStartScan}
+                        disabled={handleDisableStartScan}
+                        style={{ 
+                            width: "50%", 
+                            padding: "12px 20px", 
+                            marginRight: "0.5rem", 
+                            borderRadius: "8px", 
+                            border: "1px solid #ccc", 
+                            cursor: "pointer", 
+                            background: "#fff", 
+                            color: (handleDisableStartScan == false) ? "#16171d" : "#9ca3af", 
+                            fontWeight: "bold" 
+                        }}>
                         Start Scan
                     </button>
-                    <button onClick={handleStopScan} disabled={handleDisableStopScan} style={{ width: "50%", padding: "12px 20px", borderRadius: "8px", border: "1px solid #ccc", cursor: "pointer", background: "#fff", fontWeight: "bold", pointerEvents: handleDisableStopScan ? "none" : "" }}>
+                    <button 
+                        onClick={handleStopScan} 
+                        disabled={handleDisableStopScan} 
+                        style={{ 
+                            width: "50%", 
+                            padding: "12px 20px", 
+                            borderRadius: "8px", 
+                            border: "1px solid #ccc", 
+                            cursor: "pointer", 
+                            background: "#fff", 
+                            color: (handleDisableStopScan) ? "#9ca3af" : "#16171d", 
+                            fontWeight: "bold", 
+                            pointerEvents: handleDisableStopScan ? "none" : "", 
+                        }}>
                         Stop Scan
                     </button>
                 </div>
